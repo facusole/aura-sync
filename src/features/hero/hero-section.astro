@@ -1,0 +1,75 @@
+---
+import DualCta from "../../shared/ui/dual-cta.astro";
+import DashboardMock from "./dashboard-mock.astro";
+
+const checkmarks = ["20-minute setup", "SOC 2 Type II", "Cancel anytime"];
+---
+
+<section
+  class="relative overflow-hidden aura-glow noise pt-44 pb-20 md:pt-48 md:pb-28"
+>
+  <div class="absolute inset-0 grid-bg pointer-events-none"></div>
+
+  <div class="relative mx-auto max-w-[1280px] px-6 text-center">
+    <!-- Pill badge -->
+    <div
+      class="reveal inline-flex items-center gap-2 glass rounded-full px-3.5 py-1.5 text-[12.5px] text-slate-300 mb-8"
+    >
+      <span class="w-1.5 h-1.5 rounded-full bg-mint pulse-dot"></span>
+      <span>New &middot; Predictive Churn Alerts now generally available</span>
+      <span class="text-slate-500">&rarr;</span>
+    </div>
+
+    <!-- Headline -->
+    <h1
+      class="reveal font-display font-semibold lead-tight text-white text-[56px] sm:text-[80px] md:text-[112px] lg:text-[136px] tracking-[-0.04em] max-w-[1100px] mx-auto"
+    >
+      Stop guessing<br />
+      <span class="text-white/55">client happiness.</span><br />
+      <span class="relative inline-block">
+        <span
+          style="background: linear-gradient(180deg, #C4B5FD 0%, #8B5CF6 60%, #6D28D9 100%); -webkit-background-clip: text; background-clip: text; color: transparent;"
+        >
+          Automate sentiment.
+        </span>
+      </span>
+    </h1>
+
+    <!-- Subheadline -->
+    <p
+      class="reveal mt-8 max-w-[640px] mx-auto text-[17px] md:text-[19px] text-slate-400 leading-relaxed"
+    >
+      AuraSync aggregates every client signal from Slack, email, and Zoom
+      &mdash; and scores it in real time. Spot at-risk accounts before they
+      churn, without a single manual export.
+    </p>
+
+    <!-- CTA buttons -->
+    <div class="mt-10">
+      <DualCta
+        primaryLabel="Try the live sandbox"
+        primaryHref="#sandbox"
+        secondaryLabel="Calculate your ROI"
+        secondaryHref="#roi"
+      />
+    </div>
+
+    <!-- Trust signals -->
+    <div
+      class="reveal mt-6 flex items-center justify-center gap-6 text-[12.5px] text-slate-500"
+    >
+      {
+        checkmarks.map((label) => (
+          <span class="inline-flex items-center gap-1.5">
+            <span class="text-mint">&#10003;</span> {label}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Dashboard mock -->
+  <div class="relative mx-auto max-w-[1440px] px-6 mt-20 md:mt-28">
+    <DashboardMock />
+  </div>
+</section>

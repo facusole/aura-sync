@@ -1,0 +1,91 @@
+---
+const addons = [
+  {
+    iconBg: "bg-aura/15",
+    iconColor: "text-aura-2",
+    iconPath:
+      "M13 2L4 14h6l-1 8 9-12h-6l1-8z",
+    iconStroke: "round",
+    title: "AI Co-writer",
+    badge: "ADD-ON",
+    badgeClass: "bg-white/5 text-slate-400 border-white/10",
+    description:
+      'Auto-draft account responses in your agency&rsquo;s voice. <span class="text-white">+$29 /mo</span>',
+  },
+  {
+    iconBg: "bg-mint/15",
+    iconColor: "text-mint-2",
+    iconPath: "M3 12h4l3-9 4 18 3-9h4",
+    iconStroke: "round",
+    title: "Additional seats",
+    badge: "ADD-ON",
+    badgeClass: "bg-white/5 text-slate-400 border-white/10",
+    description:
+      'Beyond the 5 Studio seats. <span class="text-white">+$19 /seat /mo</span>',
+  },
+  {
+    iconBg: "bg-white/5",
+    iconColor: "text-slate-300",
+    iconPath: "",
+    title: "SSO / SAML",
+    badge: "PAID ADDON",
+    badgeClass: "bg-aura/15 text-[#C4B5FD] border-aura/25",
+    description:
+      'Okta, Azure AD, OneLogin. <span class="text-white">+$99 /mo</span> &middot; free on Enterprise',
+  },
+];
+---
+
+<div class="mx-auto max-w-[1280px] px-6 mt-10">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    {
+      addons.map((addon) => (
+        <div class="glass rounded-xl p-5 flex items-start gap-4">
+          <span
+            class={`w-9 h-9 rounded-lg ${addon.iconBg} flex items-center justify-center ${addon.iconColor} shrink-0`}
+          >
+            {addon.iconPath ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d={addon.iconPath}
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect
+                  x="4"
+                  y="11"
+                  width="16"
+                  height="10"
+                  rx="2"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M8 11V7a4 4 0 018 0v4"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+              </svg>
+            )}
+          </span>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-0.5">
+              <div class="text-[14px] font-semibold">{addon.title}</div>
+              <span
+                class={`text-[9.5px] font-mono px-1.5 py-0.5 rounded border ${addon.badgeClass}`}
+              >
+                {addon.badge}
+              </span>
+            </div>
+            <div class="text-[12.5px] text-slate-400" set:html={addon.description} />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>

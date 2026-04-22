@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/base-layout.astro";
+import Nav from "../features/navigation/nav.astro";
+import HeroSection from "../features/hero/hero-section.astro";
+import TrustBar from "../features/trust-bar/trust-bar.astro";
+import BentoGrid from "../features/bento-features/bento-grid.astro";
+import SandboxSection from "../features/sandbox/sandbox-section.astro";
+import RoiSection from "../features/roi-calculator/roi-section.astro";
+import FaqSection from "../features/faq/faq-section.astro";
+import CtaSection from "../features/cta/cta-section.astro";
+import FooterSection from "../features/footer/footer-section.astro";
+import { homeFaqs, faqsToJsonLd } from "../shared/data/faqs";
+
+const faqSchema = faqsToJsonLd(homeFaqs);
+---
+
+<BaseLayout
+  title="AuraSync — Automate Client Sentiment for Agencies"
+  description="Stop guessing client happiness. AuraSync aggregates Slack, email, and Zoom into a single dashboard with AI-driven sentiment scores so agencies can stop churn before it starts."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <Nav currentPath="/" />
+  <HeroSection />
+  <TrustBar />
+  <BentoGrid />
+  <SandboxSection />
+  <RoiSection />
+  <FaqSection />
+  <CtaSection />
+  <FooterSection />
+</BaseLayout>

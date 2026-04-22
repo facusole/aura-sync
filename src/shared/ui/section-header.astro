@@ -1,0 +1,43 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  maxWidth?: string;
+  /** Override the default heading size classes */
+  headingClass?: string;
+  marginBottom?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  subtitle,
+  description,
+  maxWidth = "max-w-3xl",
+  headingClass = "text-[44px] md:text-[64px] leading-[0.95] tracking-[-0.035em]",
+  marginBottom = "mb-14",
+} = Astro.props;
+---
+
+<div class:list={[maxWidth, marginBottom]}>
+  <div class="eyebrow reveal mb-4" set:html={eyebrow} />
+  <h2
+    class:list={[
+      "reveal font-display font-semibold",
+      headingClass,
+    ]}
+  >
+    <Fragment set:html={title} />
+    {subtitle && (
+      <>
+        <br />
+        <span class="text-white/55"><Fragment set:html={subtitle} /></span>
+      </>
+    )}
+  </h2>
+  {description && (
+    <p class="reveal mt-5 text-[17px] text-slate-400 max-w-xl" set:html={description} />
+  )}
+</div>

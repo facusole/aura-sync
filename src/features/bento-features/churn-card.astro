@@ -1,0 +1,85 @@
+---
+const alerts = [
+  {
+    score: 42,
+    scoreBg: "bg-[#F43F5E]/15",
+    scoreColor: "text-[#FB7185]",
+    borderColor: "#F43F5E",
+    name: "Harper & Ash",
+    status: "Churn risk",
+    risk: "81%",
+    riskColor: "text-[#FB7185]",
+    days: "12 days",
+    delta: "↓ 18",
+    deltaColor: "text-slate-500",
+  },
+  {
+    score: 61,
+    scoreBg: "bg-amber-500/15",
+    scoreColor: "text-amber-400",
+    borderColor: "#F59E0B",
+    name: "Slate & Co.",
+    status: "Watch",
+    risk: "34%",
+    riskColor: "text-amber-400",
+    days: "27 days",
+    delta: "↓ 6",
+    deltaColor: "text-slate-500",
+  },
+  {
+    score: 88,
+    scoreBg: "bg-mint/15",
+    scoreColor: "text-mint-2",
+    borderColor: "#10B981",
+    name: "Meridian Co.",
+    status: "Healthy",
+    risk: "4%",
+    riskColor: "text-mint-2",
+    delta: "↑ 4",
+    deltaColor: "text-mint-2",
+  },
+];
+---
+
+<article
+  class="reveal glass-strong rounded-2xl col-span-12 md:col-span-5 row-span-2 p-7 relative overflow-hidden"
+>
+  <div class="eyebrow mb-2">PREDICTIVE CHURN</div>
+  <h3
+    class="font-display text-[28px] md:text-[32px] font-semibold leading-tight tracking-tight"
+  >
+    Get the alert <span class="text-aura-2">14 days before</span> they churn.
+  </h3>
+  <p class="mt-3 text-[14.5px] text-slate-400">
+    A blended model of tone, velocity, and latency flags accounts while
+    there&rsquo;s still runway to save them.
+  </p>
+
+  <div class="mt-6 space-y-2.5">
+    {
+      alerts.map((alert) => (
+        <div
+          class="glass rounded-lg p-3 flex items-center gap-3 border-l-2"
+          style={`border-left-color:${alert.borderColor}`}
+        >
+          <span
+            class={`w-8 h-8 rounded-full ${alert.scoreBg} flex items-center justify-center ${alert.scoreColor} font-display font-semibold`}
+          >
+            {alert.score}
+          </span>
+          <div class="flex-1 min-w-0">
+            <div class="text-[13.5px] font-medium truncate">{alert.name}</div>
+            <div class="text-[11px] text-slate-500">
+              {alert.status} &middot;{" "}
+              <span class={alert.riskColor}>{alert.risk}</span>
+              {alert.days && <> &middot; {alert.days}</>}
+            </div>
+          </div>
+          <span class={`text-[10px] font-mono ${alert.deltaColor}`}>
+            {alert.delta}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+</article>

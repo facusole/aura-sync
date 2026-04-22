@@ -1,0 +1,218 @@
+---
+import { PLAN_PRICES } from "../../shared/data/pricing";
+
+const soloFeatures = [
+  'Up to <b class="text-white">10 active clients</b> scored',
+  "Slack + Gmail integrations",
+  "Aura Score dashboard",
+  "Weekly sentiment digest",
+  "30-day data retention",
+  "Email support",
+  "1 seat included",
+];
+
+const studioFeatures = [
+  'Up to <b class="text-white">50 active clients</b> scored',
+  'All integrations <span class="text-[10.5px] font-mono ml-1 px-1.5 py-0.5 rounded bg-aura/20 text-[#C4B5FD]">8+</span>',
+  '<b class="text-white">Predictive Churn Alerts</b> <span class="text-[10.5px] font-mono ml-1 px-1.5 py-0.5 rounded bg-mint/15 text-mint-2">NEW</span>',
+  "White-label Executive Summaries",
+  "Zoom call sentiment analysis",
+  "Custom tone dictionaries",
+  "12-month data retention",
+  "5 seats included &middot; +$19/seat after",
+  "Priority support &middot; 4h response",
+];
+
+const enterpriseFeatures = [
+  '<b class="text-white">Unlimited</b> active clients',
+  "SSO / SAML / SCIM",
+  "Self-hosted inference layer",
+  'Custom sentiment model training <span class="text-[10.5px] font-mono ml-1 px-1.5 py-0.5 rounded bg-aura/20 text-[#C4B5FD]">BESPOKE</span>',
+  "Audit logs + SCIM provisioning",
+  "SOC 2 report + DPA",
+  "Dedicated Customer Success Manager",
+  "99.95% uptime SLA",
+  "Wire transfer &middot; PO &middot; net-60",
+];
+---
+
+<section
+  class="relative py-14"
+  id="plan-cards"
+  data-yearly-prices={JSON.stringify([
+    PLAN_PRICES.solo.annual * 12,
+    PLAN_PRICES.studio.annual * 12,
+  ])}
+>
+  <div class="mx-auto max-w-[1280px] px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+      <!-- Solo -->
+      <article class="reveal glass-strong rounded-2xl p-8 flex flex-col">
+        <div class="eyebrow">SOLO</div>
+        <p class="text-[13.5px] text-slate-400 mt-2 mb-5">
+          For freelancers and 1&ndash;3 person studios just getting started.
+        </p>
+
+        <div class="flex items-baseline gap-2 mb-1">
+          <span class="font-display text-[56px] font-semibold lead-tight">
+            $<span class="plan-price" data-monthly={PLAN_PRICES.solo.monthly} data-annual={PLAN_PRICES.solo.annual}>{PLAN_PRICES.solo.annual}</span>
+          </span>
+          <span class="text-[13px] text-slate-400">/mo</span>
+        </div>
+        <div class="text-[12px] font-mono text-slate-500 mb-6 billing-suffix">
+          billed annually &middot; ${(PLAN_PRICES.solo.annual * 12).toLocaleString()} / yr
+        </div>
+
+        <a
+          href="/pricing"
+          class="btn-ghost rounded-xl px-5 py-3 text-[14px] font-medium text-center mb-6"
+        >
+          Start free trial
+        </a>
+
+        <div class="text-[13px] font-semibold mb-3">Includes</div>
+        <ul class="space-y-2.5 text-[13.5px] text-slate-300">
+          {
+            soloFeatures.map((f) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-mint-2 shrink-0 mt-0.5">&#10003;</span>
+                <span set:html={f} />
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <!-- Studio (featured) -->
+      <article
+        class="reveal plan-featured rounded-2xl p-8 flex flex-col lg:-mt-6 lg:mb-6"
+      >
+        <div class="flex items-center justify-between mb-2">
+          <div class="eyebrow text-aura-2">STUDIO</div>
+          <span
+            class="text-[10.5px] font-mono px-2 py-1 rounded-md bg-aura/20 text-[#C4B5FD] border border-aura/30"
+          >
+            MOST POPULAR
+          </span>
+        </div>
+        <p class="text-[13.5px] text-slate-300 mt-1 mb-5">
+          For growing agencies running 10&ndash;50 concurrent retainers.
+        </p>
+
+        <div class="flex items-baseline gap-2 mb-1">
+          <span
+            class="font-display text-[56px] font-semibold lead-tight"
+            style="background: linear-gradient(180deg, #fff, #A78BFA); -webkit-background-clip: text; background-clip: text; color: transparent;"
+          >
+            $<span class="plan-price" data-monthly={PLAN_PRICES.studio.monthly} data-annual={PLAN_PRICES.studio.annual}
+              >{PLAN_PRICES.studio.annual}</span
+            >
+          </span>
+          <span class="text-[13px] text-slate-400">/mo</span>
+        </div>
+        <div class="text-[12px] font-mono text-slate-400 mb-6 billing-suffix">
+          billed annually &middot; ${(PLAN_PRICES.studio.annual * 12).toLocaleString()} / yr
+        </div>
+
+        <a
+          href="#"
+          class="btn-primary rounded-xl px-5 py-3 text-[14px] font-medium text-center mb-6"
+        >
+          Start 14-day trial
+        </a>
+
+        <div class="text-[13px] font-semibold mb-3">
+          Everything in Solo, plus&hellip;
+        </div>
+        <ul class="space-y-2.5 text-[13.5px] text-slate-200">
+          {
+            studioFeatures.map((f) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-mint-2 shrink-0 mt-0.5">&#10003;</span>
+                <span set:html={f} />
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <!-- Enterprise -->
+      <article class="reveal glass-strong rounded-2xl p-8 flex flex-col">
+        <div class="eyebrow">ENTERPRISE</div>
+        <p class="text-[13.5px] text-slate-400 mt-2 mb-5">
+          For holding cos, networks, and agencies with compliance needs.
+        </p>
+
+        <div class="flex items-baseline gap-2 mb-1">
+          <span class="font-display text-[56px] font-semibold lead-tight"
+            >Let&rsquo;s talk</span
+          >
+        </div>
+        <div class="text-[12px] font-mono text-slate-500 mb-6">
+          volume &middot; custom &middot; annual
+        </div>
+
+        <a
+          href="#"
+          class="btn-ghost rounded-xl px-5 py-3 text-[14px] font-medium text-center mb-6"
+        >
+          Contact sales
+        </a>
+
+        <div class="text-[13px] font-semibold mb-3">
+          Everything in Studio, plus&hellip;
+        </div>
+        <ul class="space-y-2.5 text-[13.5px] text-slate-300">
+          {
+            enterpriseFeatures.map((f) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-mint-2 shrink-0 mt-0.5">&#10003;</span>
+                <span set:html={f} />
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { animateNumber } from "../../shared/utils/animate-number";
+
+  const mo = document.getElementById("bill-monthly")!;
+  const yr = document.getElementById("bill-annual")!;
+  const prices = document.querySelectorAll(".plan-price");
+  const suffixes = document.querySelectorAll(".billing-suffix");
+
+  function setBilling(mode: string) {
+    const isAnnual = mode === "annual";
+    yr.classList.toggle("on", isAnnual);
+    mo.classList.toggle("on", !isAnnual);
+    yr.classList.toggle("text-slate-400", !isAnnual);
+    mo.classList.toggle("text-slate-400", isAnnual);
+
+    prices.forEach((p) => {
+      const el = p as HTMLElement;
+      const target = isAnnual ? el.dataset.annual : el.dataset.monthly;
+      const to = parseInt(target || "0", 10);
+      animateNumber(el, to, 400);
+    });
+
+    const yearlyPrices: number[] = JSON.parse(
+      document.getElementById("plan-cards")!.dataset.yearlyPrices || "[]",
+    );
+    suffixes.forEach((s, i) => {
+      if (i >= yearlyPrices.length) return;
+      if (isAnnual)
+        s.textContent =
+          "billed annually · $" +
+          yearlyPrices[i].toLocaleString() +
+          " / yr";
+      else s.textContent = "billed monthly · cancel anytime";
+    });
+  }
+
+  mo.addEventListener("click", () => setBilling("monthly"));
+  yr.addEventListener("click", () => setBilling("annual"));
+</script>

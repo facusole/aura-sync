@@ -1,0 +1,332 @@
+---
+import ArrowIcon from "../../shared/ui/arrow-icon.astro";
+---
+
+<section id="sandbox" class="relative py-28 border-t border-white/5">
+  <div class="mx-auto max-w-[1280px] px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <!-- Left: copy -->
+      <div class="lg:sticky lg:top-28">
+        <div class="eyebrow reveal mb-4">&#9670; INTERACTIVE SANDBOX</div>
+        <h2
+          class="reveal font-display text-[44px] md:text-[64px] leading-[0.95] tracking-[-0.035em] font-semibold"
+        >
+          Paste an angry<br />
+          <span class="text-white/55">client email.</span><br />
+          <span
+            style="background: linear-gradient(180deg, #C4B5FD, #8B5CF6); -webkit-background-clip: text; background-clip: text; color: transparent;"
+          >
+            Watch it decompose.
+          </span>
+        </h2>
+        <p class="reveal mt-5 text-[17px] text-slate-400 max-w-md">
+          We&rsquo;ll extract sentiment, tone, intent signals, and the exact
+          lines driving the score &mdash; in under a second. No signup.
+        </p>
+        <div
+          class="reveal mt-6 inline-flex items-center gap-2 text-[12px] font-mono text-slate-500"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-mint pulse-dot"></span>
+          Live sandbox &middot; synthetic examples
+        </div>
+      </div>
+
+      <!-- Right: interactive panel -->
+      <div class="reveal">
+        <div class="glass-strong rounded-2xl overflow-hidden">
+          <!-- Tabs -->
+          <div class="flex items-center gap-1 px-4 pt-4">
+            <button
+              data-tab="angry"
+              class="sb-tab bg-white/10 text-white px-3 py-1.5 rounded-md text-[12.5px] font-mono"
+            >
+              angry-email.txt
+            </button>
+            <button
+              data-tab="nudge"
+              class="sb-tab px-3 py-1.5 rounded-md text-[12.5px] font-mono text-slate-400 hover:bg-white/5"
+            >
+              scope-nudge.txt
+            </button>
+            <button
+              data-tab="happy"
+              class="sb-tab px-3 py-1.5 rounded-md text-[12.5px] font-mono text-slate-400 hover:bg-white/5"
+            >
+              happy-email.txt
+            </button>
+            <div class="ml-auto text-[10.5px] font-mono text-slate-500 pr-2">
+              sandbox.aurasync.app
+            </div>
+          </div>
+
+          <!-- Editor -->
+          <div class="px-4 pt-3">
+            <label for="sb-input" class="sr-only">Client email to analyze</label>
+            <textarea
+              id="sb-input"
+              class="w-full h-[200px] bg-[#08080A] border border-white/10 rounded-lg p-4 text-[13.5px] font-mono text-slate-200 leading-relaxed resize-none focus:outline-none focus:border-aura/60"
+              spellcheck="false"></textarea>
+            <div class="flex items-center justify-between mt-3">
+              <div class="text-[11px] font-mono text-slate-500">
+                <span id="sb-charcount">0</span> chars &middot; <span
+                  id="sb-wordcount">0</span
+                > words
+              </div>
+              <button
+                id="sb-analyze"
+                class="btn-primary rounded-lg px-4 py-2 text-[13px] font-medium inline-flex items-center gap-2"
+              >
+                Analyze
+                <ArrowIcon size={12} strokeWidth={1.8} />
+              </button>
+            </div>
+          </div>
+
+          <div class="hr-grad my-5"></div>
+
+          <!-- Output -->
+          <div class="px-5 pb-6">
+            <div class="eyebrow mb-4" id="sb-status">READY</div>
+
+            <div class="grid grid-cols-3 gap-3 mb-4">
+              <div class="glass rounded-lg p-3">
+                <div class="text-[10px] font-mono text-slate-500 mb-1">
+                  AURA SCORE
+                </div>
+                <div class="flex items-baseline gap-1.5">
+                  <span id="sb-score" class="font-display text-[28px] font-semibold"
+                    >&mdash;</span
+                  >
+                  <span
+                    id="sb-delta"
+                    class="text-[11px] font-mono text-slate-500"></span>
+                </div>
+              </div>
+              <div class="glass rounded-lg p-3">
+                <div class="text-[10px] font-mono text-slate-500 mb-1">
+                  PRIMARY TONE
+                </div>
+                <div
+                  id="sb-tone"
+                  class="font-display text-[20px] font-semibold leading-tight mt-1"
+                >
+                  &mdash;
+                </div>
+              </div>
+              <div class="glass rounded-lg p-3">
+                <div class="text-[10px] font-mono text-slate-500 mb-1">
+                  CHURN RISK
+                </div>
+                <div class="flex items-baseline gap-1.5">
+                  <span id="sb-risk" class="font-display text-[28px] font-semibold"
+                    >&mdash;</span
+                  >
+                  <span class="text-[11px] font-mono text-slate-500">%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Meter -->
+            <div class="mb-4">
+              <div
+                class="flex justify-between text-[10px] font-mono text-slate-500 mb-2"
+              >
+                <span>NEGATIVE</span><span>NEUTRAL</span><span>POSITIVE</span>
+              </div>
+              <div class="h-2 rounded-full bg-white/5 overflow-hidden relative">
+                <div
+                  id="sb-meter"
+                  class="meter-fill h-full rounded-full"
+                  style="width:0%; background: linear-gradient(90deg, #F43F5E, #F59E0B 50%, #10B981);"
+                >
+                </div>
+              </div>
+            </div>
+
+            <!-- Detected signals -->
+            <div>
+              <div class="text-[10px] font-mono text-slate-500 mb-2">
+                DETECTED SIGNALS
+              </div>
+              <div id="sb-signals" class="flex flex-wrap gap-1.5 min-h-[32px]">
+              </div>
+            </div>
+
+            <div class="hr-grad my-5"></div>
+
+            <!-- Recommended action -->
+            <div>
+              <div class="text-[10px] font-mono text-slate-500 mb-2">
+                RECOMMENDED ACTION
+              </div>
+              <div id="sb-action" class="text-[14px] text-slate-300">
+                Paste or pick a sample above, then hit Analyze.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { animateNumber } from "../../shared/utils/animate-number";
+
+  const SAMPLES: Record<
+    string,
+    {
+      text: string;
+      score: number;
+      delta: string;
+      tone: string;
+      risk: number;
+      meter: number;
+      signals: { label: string; kind: "neg" | "pos" | "neu" }[];
+      action: string;
+    }
+  > = {
+    angry: {
+      text: `Subject: Re: Q2 Campaign Review\n\nHi team —\n\nThis is the third missed deadline this month. The tone deck you sent yesterday was frankly not what we discussed, and I'm concerned we're burning budget without a clear direction.\n\nOur CMO is asking hard questions and I don't have good answers. We need to get on the phone tomorrow. Honestly, I'm starting to wonder if this engagement is still the right fit.\n\n— Priya`,
+      score: 31,
+      delta: "−27",
+      tone: "Frustrated",
+      risk: 81,
+      meter: 18,
+      signals: [
+        { label: "missed deadlines", kind: "neg" },
+        { label: "scope deviation", kind: "neg" },
+        { label: "escalation to CMO", kind: "neg" },
+        { label: "churn-intent language", kind: "neg" },
+        { label: "urgency", kind: "neu" },
+      ],
+      action:
+        "Priority P1. Book a 30-min call with Priya within 24h. Bring a revised timeline and a 1-page recovery plan. Loop in account lead + creative director. Do not send another deck without alignment call.",
+    },
+    nudge: {
+      text: `Hey —\n\nLoving the new homepage concepts. Quick one: the original SOW only covers 3 rounds of revisions but we're on round 5 for the navigation piece. Can we chat about how to handle the extra scope? Not trying to be difficult, just want to keep things clean on our end.\n\nThanks,\nMarcus`,
+      score: 64,
+      delta: "−3",
+      tone: "Professional · cautious",
+      risk: 22,
+      meter: 58,
+      signals: [
+        { label: "positive opener", kind: "pos" },
+        { label: "scope creep", kind: "neu" },
+        { label: "budget signal", kind: "neu" },
+        { label: "collaborative framing", kind: "pos" },
+      ],
+      action:
+        "Medium priority. Prepare a clean change-order ($ + timeline) for the extra revisions within 48h. Response tone: warm, structured. This is a healthy client signaling a boundary — reward directness with clarity.",
+    },
+    happy: {
+      text: `Team —\n\nJust got out of the board meeting. The dashboard you built landed really well — our Chair called it "the clearest reporting we've had in two years." We're going to want to expand the engagement into the product marketing side in Q3. Can we get on a call next week to scope?\n\nYou're making us look good.\n\n— Dana`,
+      score: 94,
+      delta: "+12",
+      tone: "Enthusiastic",
+      risk: 3,
+      meter: 92,
+      signals: [
+        { label: "executive endorsement", kind: "pos" },
+        { label: "expansion signal", kind: "pos" },
+        { label: "referable praise", kind: "pos" },
+        { label: "proactive scheduling", kind: "pos" },
+      ],
+      action:
+        "Green light for expansion. Reply within 4h with two proposed call times and a light Q3 scoping doc. Flag to growth team — candidate for case study + referral ask.",
+    },
+  };
+
+  const sbInput = document.getElementById("sb-input") as HTMLTextAreaElement;
+  const sbAnalyze = document.getElementById("sb-analyze")!;
+  const sbStatus = document.getElementById("sb-status")!;
+  const sbScore = document.getElementById("sb-score")!;
+  const sbDelta = document.getElementById("sb-delta")!;
+  const sbTone = document.getElementById("sb-tone")!;
+  const sbRisk = document.getElementById("sb-risk")!;
+  const sbMeter = document.getElementById("sb-meter") as HTMLElement;
+  const sbSignals = document.getElementById("sb-signals")!;
+  const sbAction = document.getElementById("sb-action")!;
+  const sbChar = document.getElementById("sb-charcount")!;
+  const sbWord = document.getElementById("sb-wordcount")!;
+
+  let currentSample = "angry";
+
+  function loadSample(key: string) {
+    currentSample = key;
+    sbInput.value = SAMPLES[key].text;
+    updateCounts();
+    document.querySelectorAll(".sb-tab").forEach((t) => {
+      const el = t as HTMLElement;
+      const active = el.dataset.tab === key;
+      el.classList.toggle("bg-white/10", active);
+      el.classList.toggle("text-white", active);
+      el.classList.toggle("text-slate-400", !active);
+    });
+  }
+
+  function updateCounts() {
+    sbChar.textContent = String(sbInput.value.length);
+    sbWord.textContent = String(
+      sbInput.value.trim().split(/\s+/).filter(Boolean).length,
+    );
+  }
+
+  sbInput.addEventListener("input", updateCounts);
+  document.querySelectorAll(".sb-tab").forEach((t) =>
+    t.addEventListener("click", () => {
+      loadSample((t as HTMLElement).dataset.tab!);
+    }),
+  );
+  loadSample("angry");
+
+  sbAnalyze.addEventListener("click", () => {
+    sbStatus.textContent = "ANALYZING…";
+    sbAction.textContent = "…";
+    sbSignals.innerHTML = "";
+    sbMeter.style.width = "0%";
+
+    const r = SAMPLES[currentSample];
+
+    setTimeout(() => {
+      sbStatus.innerHTML =
+        '<span class="text-mint-2">● </span>ANALYSIS COMPLETE · 1.2s';
+      animateNumber(sbScore, r.score);
+      sbDelta.textContent = r.delta + " vs baseline";
+      sbDelta.className =
+        "text-[11px] font-mono " +
+        (r.delta.startsWith("+") ? "text-mint-2" : "text-[#FB7185]");
+      sbTone.textContent = r.tone;
+      animateNumber(sbRisk, r.risk);
+      setTimeout(() => {
+        sbMeter.style.width = r.meter + "%";
+      }, 100);
+
+      const colors: Record<string, string> = {
+        neg: "bg-[#F43F5E]/15 text-[#FB7185] border-[#F43F5E]/20",
+        pos: "bg-mint/15 text-mint-2 border-mint/20",
+        neu: "bg-white/5 text-slate-300 border-white/10",
+      };
+
+      r.signals.forEach((s, i) => {
+        setTimeout(() => {
+          const el = document.createElement("span");
+          el.className = `px-2.5 py-1 rounded-md border text-[11.5px] font-mono ${colors[s.kind]}`;
+          el.style.opacity = "0";
+          el.style.transform = "translateY(6px)";
+          el.style.transition = "opacity .3s, transform .3s";
+          el.textContent = s.label;
+          sbSignals.appendChild(el);
+          requestAnimationFrame(() => {
+            el.style.opacity = "1";
+            el.style.transform = "translateY(0)";
+          });
+        }, 300 + i * 80);
+      });
+
+      setTimeout(() => {
+        sbAction.textContent = r.action;
+      }, 300 + r.signals.length * 80 + 200);
+    }, 700);
+  });
+</script>

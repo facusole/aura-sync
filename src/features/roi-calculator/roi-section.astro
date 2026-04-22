@@ -1,0 +1,223 @@
+---
+import ArrowIcon from "../../shared/ui/arrow-icon.astro";
+import SectionHeader from "../../shared/ui/section-header.astro";
+import {
+  CHURN_REDUCTION_RATE,
+  REPORTING_AUTOMATION_RATE,
+  HOURLY_RATE,
+  WEEKS_PER_YEAR,
+} from "../../shared/data/roi-constants";
+
+const sliders = [
+  {
+    id: "roi-clients",
+    label: "Active clients",
+    valueId: "roi-clients-v",
+    min: 5,
+    max: 200,
+    value: 40,
+    minLabel: "5",
+    maxLabel: "200",
+  },
+  {
+    id: "roi-churn",
+    label: "Annual churn rate",
+    valueId: "roi-churn-v",
+    min: 2,
+    max: 45,
+    value: 18,
+    suffix: "%",
+    minLabel: "2%",
+    maxLabel: "45%",
+  },
+  {
+    id: "roi-retainer",
+    label: "Avg. retainer / mo",
+    valueId: "roi-retainer-v",
+    min: 2000,
+    max: 50000,
+    step: 500,
+    value: 12000,
+    prefix: "$",
+    minLabel: "$2k",
+    maxLabel: "$50k",
+  },
+  {
+    id: "roi-hours",
+    label: "Hours / wk on reporting",
+    valueId: "roi-hours-v",
+    min: 2,
+    max: 60,
+    value: 14,
+    minLabel: "2",
+    maxLabel: "60",
+  },
+];
+---
+
+<section id="roi" class="relative py-28 border-t border-white/5">
+  <div class="mx-auto max-w-[1280px] px-6">
+    <SectionHeader
+      eyebrow="&#9670; ROI CALCULATOR"
+      title="Do the math."
+      subtitle="It pays for itself by Tuesday."
+    />
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-stretch">
+      <!-- Inputs -->
+      <div class="lg:col-span-2 glass-strong rounded-2xl p-7 reveal">
+        <div class="space-y-7">
+          {
+            sliders.map((s) => (
+              <div>
+                <div class="flex items-baseline justify-between mb-2">
+                  <label for={s.id} class="text-[13.5px] text-slate-300">{s.label}</label>
+                  <span class="font-display text-[22px] font-semibold">
+                    {s.prefix}
+                    <span id={s.valueId}>{s.value.toLocaleString("en-US")}</span>
+                    {s.suffix}
+                  </span>
+                </div>
+                <input
+                  id={s.id}
+                  type="range"
+                  min={s.min}
+                  max={s.max}
+                  step={s.step}
+                  value={s.value}
+                  class="rng"
+                />
+                <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+                  <span>{s.minLabel}</span>
+                  <span>{s.maxLabel}</span>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Output -->
+      <div class="lg:col-span-3 relative rounded-2xl overflow-hidden reveal">
+        <div
+          class="absolute inset-0"
+          style="background: radial-gradient(ellipse at 0% 0%, rgba(139,92,246,0.25), transparent 60%), radial-gradient(ellipse at 100% 100%, rgba(16,185,129,0.18), transparent 60%), #0B0B0D;"
+        >
+        </div>
+        <div
+          class="relative glass-strong h-full p-8 md:p-10 flex flex-col justify-between"
+        >
+          <div>
+            <div class="eyebrow mb-3">ANNUAL SAVINGS WITH AURASYNC</div>
+            <div
+              class="font-display font-semibold lead-tight tracking-[-0.04em] text-[80px] md:text-[120px]"
+              style="background: linear-gradient(180deg, #fff 0%, #A78BFA 80%); -webkit-background-clip: text; background-clip: text; color: transparent;"
+            >
+              $<span id="roi-total">487,200</span>
+            </div>
+            <div class="text-[14px] text-slate-400 mt-3 max-w-md">
+              Blended: churn prevented + reporting hours reclaimed. Conservative
+              model &mdash; assumes <span class="text-white">34%</span> churn reduction
+              and <span class="text-white">85%</span> reporting automation.
+            </div>
+          </div>
+
+          <div
+            class="grid grid-cols-2 gap-4 mt-8 pt-8 border-t border-white/10"
+          >
+            <div>
+              <div class="eyebrow mb-1.5">CHURN SAVED</div>
+              <div class="font-display text-[32px] font-semibold">
+                $<span id="roi-churn-saved">293,760</span>
+              </div>
+              <div class="text-[11.5px] text-slate-500">
+                ~<span id="roi-accounts">2.4</span> accounts retained
+              </div>
+            </div>
+            <div>
+              <div class="eyebrow mb-1.5">HOURS RECLAIMED</div>
+              <div class="font-display text-[32px] font-semibold">
+                <span id="roi-hours-saved">619</span> hrs
+              </div>
+              <div class="text-[11.5px] text-slate-500">
+                = $<span id="roi-hours-val">61,960</span> / yr
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8">
+            <a
+              href="/pricing"
+              class="btn-primary rounded-xl px-5 py-3.5 text-[14.5px] font-medium inline-flex items-center gap-2"
+            >
+              Start free &mdash; no credit card
+              <ArrowIcon size={14} strokeWidth={1.8} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script
+  define:vars={{
+    CHURN_REDUCTION_RATE,
+    REPORTING_AUTOMATION_RATE,
+    HOURLY_RATE,
+    WEEKS_PER_YEAR,
+  }}
+>
+  const clientsEl = /** @type {HTMLInputElement} */ (document.getElementById("roi-clients"));
+  const churnEl = /** @type {HTMLInputElement} */ (document.getElementById("roi-churn"));
+  const retainerEl = /** @type {HTMLInputElement} */ (document.getElementById("roi-retainer"));
+  const hoursEl = /** @type {HTMLInputElement} */ (document.getElementById("roi-hours"));
+
+  const clientsV = document.getElementById("roi-clients-v")!;
+  const churnV = document.getElementById("roi-churn-v")!;
+  const retainerV = document.getElementById("roi-retainer-v")!;
+  const hoursV = document.getElementById("roi-hours-v")!;
+
+  const totalEl = document.getElementById("roi-total")!;
+  const churnSavedEl = document.getElementById("roi-churn-saved")!;
+  const accountsEl = document.getElementById("roi-accounts")!;
+  const hoursSavedEl = document.getElementById("roi-hours-saved")!;
+  const hoursValEl = document.getElementById("roi-hours-val")!;
+
+  function fmt(n) {
+    return Math.round(n).toLocaleString("en-US");
+  }
+
+  function calcROI() {
+    const clients = +clientsEl.value;
+    const churn = +churnEl.value / 100;
+    const retainer = +retainerEl.value;
+    const hours = +hoursEl.value;
+
+    const annualRevenue = clients * retainer * 12;
+    const churnedRevenue = annualRevenue * churn;
+    const churnSaved = churnedRevenue * CHURN_REDUCTION_RATE;
+    const accountsSaved = clients * churn * CHURN_REDUCTION_RATE;
+
+    const hoursSaved = hours * WEEKS_PER_YEAR * REPORTING_AUTOMATION_RATE;
+    const hoursValue = hoursSaved * HOURLY_RATE;
+
+    const total = churnSaved + hoursValue;
+
+    clientsV.textContent = String(clients);
+    churnV.textContent = String(churn * 100);
+    retainerV.textContent = fmt(retainer);
+    hoursV.textContent = String(hours);
+
+    totalEl.textContent = fmt(total);
+    churnSavedEl.textContent = fmt(churnSaved);
+    accountsEl.textContent = accountsSaved.toFixed(1);
+    hoursSavedEl.textContent = fmt(hoursSaved);
+    hoursValEl.textContent = fmt(hoursValue);
+  }
+
+  [clientsEl, churnEl, retainerEl, hoursEl].forEach((el) =>
+    el.addEventListener("input", calcROI),
+  );
+  calcROI();
+</script>

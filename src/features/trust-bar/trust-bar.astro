@@ -1,0 +1,54 @@
+---
+const brands = [
+  { text: "Harper & Ash", class: "font-display text-[28px] tracking-tight" },
+  {
+    text: "◎ MERIDIAN/CO",
+    class: "font-mono text-[22px] tracking-tighter",
+  },
+  { text: "Northshore", class: "font-display italic text-[28px]" },
+  {
+    text: "Fieldwork",
+    class: "font-display text-[28px] tracking-[0.3em] uppercase",
+  },
+  { text: "//codex.studio", class: "font-mono text-[22px]" },
+  { text: "Atlas & Loom", class: "font-display text-[28px] tracking-tight" },
+  { text: "Void Division", class: "font-display text-[28px] tracking-tight" },
+  { text: "HELIO°", class: "font-mono text-[22px]" },
+  { text: "Slate & Co.", class: "font-display italic text-[28px]" },
+];
+---
+
+<section class="relative py-14 border-y border-white/5 overflow-hidden">
+  <div class="mx-auto max-w-[1280px] px-6">
+    <p class="text-center text-[13.5px] text-slate-400 mb-8 reveal">
+      Join <span class="text-white font-medium">450+ agencies</span> saving <span
+        class="text-white font-medium">12+ hours weekly</span
+      > on reporting
+    </p>
+  </div>
+
+  <div
+    class="relative w-full"
+    style="mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);"
+  >
+    <div class="marquee-track flex items-center gap-14 whitespace-nowrap w-max">
+      {/* Duplicate for seamless loop */}
+      {
+        [0, 1].map(() =>
+          brands.map((brand) => {
+            if (brand.text === "Petal.agency") {
+              return (
+                <span class={`${brand.class} text-slate-500`}>
+                  Petal<span class="text-aura">.</span>agency
+                </span>
+              );
+            }
+            return (
+              <span class={`${brand.class} text-slate-500`}>{brand.text}</span>
+            );
+          }),
+        )
+      }
+    </div>
+  </div>
+</section>

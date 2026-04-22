@@ -1,0 +1,52 @@
+---
+import FaqAccordion from "../../shared/ui/faq-accordion.astro";
+import SectionHeader from "../../shared/ui/section-header.astro";
+
+const faqs = [
+  {
+    question: 'What counts as an "active client"?',
+    answer:
+      "Any account you've flipped to \"scored\" in AuraSync. You can pause or archive clients at any time — paused accounts don't count toward your limit, and historical data stays intact.",
+    open: true,
+  },
+  {
+    question: "Can I switch plans mid-cycle?",
+    answer:
+      "Yes — upgrades take effect immediately and we prorate the difference. Downgrades take effect at the next renewal, so you keep premium features through the period you've already paid for.",
+  },
+  {
+    question: "Is there a discount for agencies in non-USD markets?",
+    answer:
+      "We offer localized pricing in GBP, EUR, AUD, and CAD at checkout. Annual billing is 20% off every plan in every currency. Volume discounts kick in at 5+ Studio licenses.",
+  },
+  {
+    question: "What happens when my trial ends?",
+    answer:
+      "Your workspace moves to a read-only state. Nothing is deleted for 60 days — you can add a card or export everything whenever you're ready. We don't charge until you explicitly choose a plan.",
+  },
+  {
+    question: "Do you offer nonprofit or education pricing?",
+    answer:
+      'Yes. Verified 501(c)(3)s and accredited institutions get <span class="text-white">Studio for $49/mo</span>. Email <span class="text-aura-2">hello@aurasync.app</span> with documentation.',
+  },
+  {
+    question: "How does Enterprise billing work?",
+    answer:
+      "Annual contracts, invoice + wire transfer or PO, net-30 or net-60. Contracts include a signed DPA, a security questionnaire response, and quarterly business reviews with your CSM.",
+  },
+];
+---
+
+<section class="relative py-24 border-t border-white/5">
+  <div class="mx-auto max-w-[1040px] px-6">
+    <SectionHeader
+      eyebrow="&#9670; PRICING QUESTIONS"
+      title="The part everyone"
+      subtitle="asks in sales calls."
+      headingClass="text-[40px] md:text-[56px] leading-[0.95] tracking-[-0.035em]"
+      marginBottom="mb-12"
+    />
+
+    <FaqAccordion items={faqs} />
+  </div>
+</section>

@@ -1,0 +1,301 @@
+---
+const statTiles = [
+  {
+    label: "AURA SCORE",
+    value: "74.2",
+    delta: "↑ 4.1",
+    deltaColor: "text-mint",
+    sub: "Portfolio average",
+  },
+  {
+    label: "AT RISK",
+    value: "7",
+    delta: "↑ 2",
+    deltaColor: "text-[#F43F5E]",
+    sub: "Needs intervention",
+  },
+  { label: "SIGNALS / WK", value: "12,418", sub: "Slack · Email · Zoom" },
+  {
+    label: "HOURS SAVED",
+    value: "47.3",
+    delta: "this wk",
+    deltaColor: "text-mint",
+    sub: "vs manual reporting",
+  },
+];
+
+const sidebarViews = [
+  { label: "Overview", active: false },
+  { label: "Retention", active: true },
+  { label: "Sentiment feed", active: false },
+  { label: "Reports", active: false },
+  { label: "Integrations", active: false },
+];
+
+const segments = ["Enterprise · 14", "Retainer · 28", "Project · 41"];
+
+const activityItems = [
+  {
+    icon: "!",
+    iconBg: "bg-[#F43F5E]/15",
+    iconColor: "text-[#F43F5E]",
+    title: "<b>Harper &amp; Ash</b> dropped to 42",
+    meta: "Slack · 2m ago · 3 negative signals",
+  },
+  {
+    icon: "↑",
+    iconBg: "bg-mint/15",
+    iconColor: "text-mint",
+    title: "<b>Meridian Co.</b> climbed to 88",
+    meta: "Email · 14m ago · 2 positive",
+  },
+  {
+    icon: "Z",
+    iconBg: "bg-aura/15",
+    iconColor: "text-aura-2",
+    title: "<b>Northshore</b> call analyzed",
+    meta: "Zoom · 38m ago · Aura +2.1",
+  },
+  {
+    icon: "✓",
+    iconBg: "bg-white/5",
+    iconColor: "text-slate-400",
+    title: "Weekly report queued",
+    meta: "System · 1h ago · 14 clients",
+  },
+];
+---
+
+<div class="reveal breathe">
+  <div class="glass-strong rounded-[24px] p-3 relative overflow-hidden">
+    <!-- Browser chrome -->
+    <div class="flex items-center gap-2 px-3 py-2.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+      <div class="flex-1 flex justify-center">
+        <div class="glass rounded-md px-3 py-1 text-[11px] text-slate-400 font-mono">
+          aurasync.app / dashboard / retention
+        </div>
+      </div>
+      <span class="text-[11px] text-slate-500">v 4.12</span>
+    </div>
+
+    <!-- Dashboard body -->
+    <div class="rounded-[16px] bg-[#0C0C0E] border border-white/5 overflow-hidden">
+      <div class="grid grid-cols-12 gap-0">
+        <!-- Sidebar -->
+        <aside class="col-span-2 border-r border-white/5 p-4 hidden md:block">
+          <div class="eyebrow mb-3">WORKSPACE</div>
+          <div
+            class="flex items-center gap-2 p-2 rounded-md bg-white/5 text-[13px] mb-1"
+          >
+            <span
+              class="w-5 h-5 rounded bg-gradient-to-br from-violet-400 to-violet-700"
+            ></span>
+            North Studio
+          </div>
+
+          <div class="mt-4 eyebrow mb-2">VIEWS</div>
+          <ul class="text-[13px] space-y-1 text-slate-400">
+            {
+              sidebarViews.map((view) => (
+                <li
+                  class:list={[
+                    "flex items-center gap-2 p-2 rounded-md",
+                    view.active
+                      ? "bg-white/5 text-white"
+                      : "hover:bg-white/5",
+                  ]}
+                >
+                  <span
+                    class:list={[
+                      "w-1.5 h-1.5 rounded-full",
+                      view.active ? "bg-aura" : "bg-slate-500",
+                    ]}
+                  />
+                  {view.label}
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="mt-6 eyebrow mb-2">SEGMENTS</div>
+          <ul class="text-[13px] space-y-1 text-slate-400">
+            {segments.map((seg) => <li class="p-2">{seg}</li>)}
+          </ul>
+        </aside>
+
+        <!-- Main content -->
+        <main class="col-span-12 md:col-span-10 p-5">
+          <!-- Top row -->
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <div class="eyebrow">Retention / Last 30 days</div>
+              <div
+                class="font-display text-[28px] font-semibold tracking-tight mt-1"
+              >
+                Client health &middot; 83 accounts
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="glass rounded-md px-3 py-1.5 text-[12px] text-slate-300"
+                >Last 30d</span
+              >
+              <span class="glass rounded-md px-3 py-1.5 text-[12px] text-slate-300"
+                >Filters &middot; 2</span
+              >
+              <span class="btn-primary rounded-md px-3 py-1.5 text-[12px] font-medium"
+                >Export</span
+              >
+            </div>
+          </div>
+
+          <!-- Stat tiles -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+            {
+              statTiles.map((tile) => (
+                <div class="glass rounded-xl p-4">
+                  <div class="eyebrow mb-2">{tile.label}</div>
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-display text-[32px] font-semibold">
+                      {tile.value}
+                    </span>
+                    {tile.delta && (
+                      <span class={`text-[12px] ${tile.deltaColor}`}>
+                        {tile.delta}
+                      </span>
+                    )}
+                  </div>
+                  <div class="text-[11px] text-slate-500 mt-1">{tile.sub}</div>
+                </div>
+              ))
+            }
+          </div>
+
+          <!-- Chart + feed row -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+            <!-- Chart -->
+            <div class="glass rounded-xl p-4 lg:col-span-2">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <div class="eyebrow">SENTIMENT TREND</div>
+                  <div class="text-[13px] text-slate-400 mt-1">
+                    Portfolio-wide Aura Score, 30 days
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 text-[11px]">
+                  <span class="inline-flex items-center gap-1.5 text-slate-400">
+                    <span class="w-2 h-2 rounded-full bg-aura"></span>
+                    Sentiment
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 text-slate-400">
+                    <span class="w-2 h-2 rounded-full bg-mint"></span>
+                    Resolution
+                  </span>
+                </div>
+              </div>
+              <svg
+                viewBox="0 0 600 200"
+                class="w-full h-[200px]"
+                preserveAspectRatio="none"
+                aria-label="Sentiment trend chart showing improving scores over 30 days"
+                role="img"
+              >
+                <defs>
+                  <linearGradient id="gViolet" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.45"
+                    ></stop>
+                    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"
+                    ></stop>
+                  </linearGradient>
+                </defs>
+                <g stroke="rgba(255,255,255,0.05)">
+                  <line x1="0" y1="40" x2="600" y2="40"></line>
+                  <line x1="0" y1="100" x2="600" y2="100"></line>
+                  <line x1="0" y1="160" x2="600" y2="160"></line>
+                </g>
+                <path
+                  d="M0,140 C40,130 60,120 90,115 C130,108 160,118 200,100 C240,82 270,95 310,70 C350,48 400,60 440,55 C480,50 520,30 600,35 L600,200 L0,200 Z"
+                  fill="url(#gViolet)"></path>
+                <path
+                  d="M0,140 C40,130 60,120 90,115 C130,108 160,118 200,100 C240,82 270,95 310,70 C350,48 400,60 440,55 C480,50 520,30 600,35"
+                  fill="none"
+                  stroke="#A78BFA"
+                  stroke-width="2"></path>
+                <path
+                  d="M0,170 C60,160 120,155 180,150 C240,142 300,145 360,130 C420,118 480,115 540,108 C570,105 590,100 600,98"
+                  fill="none"
+                  stroke="#34D399"
+                  stroke-width="1.6"
+                  stroke-dasharray="3 4"></path>
+                <circle cx="440" cy="55" r="4" fill="#fff" stroke="#8B5CF6" stroke-width="2"
+                ></circle>
+                <circle cx="440" cy="55" r="10" fill="#8B5CF6" opacity="0.25"
+                ></circle>
+              </svg>
+            </div>
+
+            <!-- Activity feed -->
+            <div class="glass rounded-xl p-4">
+              <div class="flex items-center justify-between mb-3">
+                <div class="eyebrow">ACTIVITY</div>
+                <span
+                  class="text-[10px] font-mono text-mint flex items-center gap-1.5"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-mint pulse-dot"
+                  ></span>
+                  LIVE
+                </span>
+              </div>
+              <ul class="space-y-3 text-[13px]">
+                {
+                  activityItems.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class={`w-7 h-7 rounded-md ${item.iconBg} flex items-center justify-center ${item.iconColor} shrink-0 text-[12px] font-semibold`}
+                      >
+                        {item.icon}
+                      </span>
+                      <div>
+                        <div class="text-white" set:html={item.title} />
+                        <div class="text-[11px] text-slate-500">
+                          {item.meta}
+                        </div>
+                      </div>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const breatheEl = document.querySelector(".breathe");
+  if (breatheEl) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        const rect = breatheEl.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const t = Math.max(
+          0,
+          Math.min(
+            1,
+            1 - Math.abs(rect.top + rect.height / 2 - vh / 2) / vh,
+          ),
+        );
+        (breatheEl as HTMLElement).style.setProperty(
+          "--scroll-amp",
+          t.toFixed(3),
+        );
+      },
+      { passive: true },
+    );
+  }
+</script>

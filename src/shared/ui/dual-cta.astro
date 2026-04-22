@@ -1,0 +1,50 @@
+---
+import ArrowIcon from "./arrow-icon.astro";
+
+interface Props {
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  showArrow?: boolean;
+  reveal?: boolean;
+  /** Button size variant */
+  size?: "default" | "large";
+}
+
+const {
+  primaryLabel,
+  primaryHref,
+  secondaryLabel,
+  secondaryHref = "#",
+  showArrow = true,
+  reveal = true,
+  size = "default",
+} = Astro.props;
+
+const sizeClasses = size === "large" ? "px-6 py-4" : "px-5 py-3.5";
+---
+
+<div class:list={["flex flex-wrap items-center justify-center gap-3", reveal && "reveal"]}>
+  <a
+    href={primaryHref}
+    class:list={[
+      "btn-primary rounded-xl text-[15px] font-medium inline-flex items-center gap-2",
+      sizeClasses,
+    ]}
+  >
+    {primaryLabel}
+    {showArrow && <ArrowIcon strokeWidth={1.8} />}
+  </a>
+  {secondaryLabel && (
+    <a
+      href={secondaryHref}
+      class:list={[
+        "btn-ghost rounded-xl text-[15px] font-medium",
+        sizeClasses,
+      ]}
+    >
+      {secondaryLabel}
+    </a>
+  )}
+</div>

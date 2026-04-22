@@ -1,0 +1,24 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<a href="/" class:list={["flex items-center gap-2.5", className]}>
+  <span class="relative inline-flex">
+    <span
+      class="w-7 h-7 rounded-[8px]"
+      style="background: conic-gradient(from 210deg at 50% 50%, #8B5CF6, #10B981, #8B5CF6);"
+    ></span>
+    <span class="absolute inset-[4px] rounded-[5px] bg-black"></span>
+    <span
+      class="absolute inset-[9px] rounded-full"
+      style="background: radial-gradient(circle at 30% 30%, #fff, #8B5CF6 70%);"
+    ></span>
+  </span>
+  <span class="font-display text-[20px] font-semibold tracking-tight"
+    >AuraSync</span
+  >
+</a>

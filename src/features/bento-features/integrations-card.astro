@@ -1,0 +1,30 @@
+---
+const integrations = [
+  "Slack",
+  "Gmail",
+  "Zoom",
+  "Meet",
+  "HubSp.",
+  "Linear",
+  "Asana",
+  "Notion",
+];
+---
+
+<article class="reveal glass-strong rounded-2xl col-span-6 md:col-span-4 p-7">
+  <div class="eyebrow mb-2">8+ INTEGRATIONS</div>
+  <h3
+    class="font-display text-[22px] md:text-[26px] font-semibold leading-tight tracking-tight mb-4"
+  >
+    Plug into the stack you already have.
+  </h3>
+  <div class="grid grid-cols-4 gap-2">
+    {
+      integrations.map((name) => (
+        <div class="aspect-square glass rounded-lg flex items-center justify-center text-[11px] font-mono text-slate-300">
+          {name}
+        </div>
+      ))
+    }
+  </div>
+</article>

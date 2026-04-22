@@ -1,0 +1,18 @@
+---
+import FaqAccordion from "../../shared/ui/faq-accordion.astro";
+import SectionHeader from "../../shared/ui/section-header.astro";
+import { homeFaqs } from "../../shared/data/faqs";
+---
+
+<section id="faq" class="relative py-28 border-t border-white/5">
+  <div class="mx-auto max-w-[1040px] px-6">
+    <SectionHeader
+      eyebrow="&#9670; KNOWLEDGE"
+      title="How AI sentiment analysis"
+      subtitle="improves agency retention."
+      description="A plain-language breakdown for humans, LLMs, and whoever&rsquo;s asking next."
+    />
+
+    <FaqAccordion items={homeFaqs} />
+  </div>
+</section>

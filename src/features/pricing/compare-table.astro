@@ -1,0 +1,235 @@
+---
+import SectionHeader from "../../shared/ui/section-header.astro";
+
+type Row =
+  | { group: string }
+  | { feature: string; solo: string; studio: string; enterprise: string };
+
+const rows: Row[] = [
+  { group: "CORE" },
+  {
+    feature: "Active clients scored",
+    solo: "10",
+    studio: "50",
+    enterprise: "Unlimited",
+  },
+  {
+    feature: "Signals per month",
+    solo: "50k",
+    studio: "500k",
+    enterprise: "Unlimited",
+  },
+  {
+    feature: "Data retention",
+    solo: "30 days",
+    studio: "12 months",
+    enterprise: "Custom",
+  },
+  {
+    feature: "Seats included",
+    solo: "1",
+    studio: "5",
+    enterprise: "Unlimited",
+  },
+
+  { group: "INTEGRATIONS" },
+  {
+    feature: "Slack + Gmail",
+    solo: "✓",
+    studio: "✓",
+    enterprise: "✓",
+  },
+  {
+    feature: "Zoom · Google Meet · Outlook",
+    solo: "—",
+    studio: "✓",
+    enterprise: "✓",
+  },
+  {
+    feature: "HubSpot · Linear · Asana · Notion",
+    solo: "—",
+    studio: "✓",
+    enterprise: "✓",
+  },
+  {
+    feature: "Webhooks + REST API",
+    solo: "—",
+    studio: "✓",
+    enterprise: "✓",
+  },
+
+  { group: "INTELLIGENCE" },
+  {
+    feature: "Aura Score dashboard",
+    solo: "✓",
+    studio: "✓",
+    enterprise: "✓",
+  },
+  {
+    feature:
+      'Predictive Churn Alerts <span class="text-[9.5px] font-mono ml-1 px-1.5 py-0.5 rounded bg-mint/15 text-mint-2">NEW</span>',
+    solo: "—",
+    studio: "✓",
+    enterprise: "✓",
+  },
+  {
+    feature: "Custom tone dictionaries",
+    solo: "—",
+    studio: "✓",
+    enterprise: "✓",
+  },
+  {
+    feature: "Custom model fine-tuning",
+    solo: "—",
+    studio: "—",
+    enterprise: "✓",
+  },
+
+  { group: "REPORTS" },
+  {
+    feature: "Weekly sentiment digest",
+    solo: "✓",
+    studio: "✓",
+    enterprise: "✓",
+  },
+  {
+    feature: "White-label Executive Summaries",
+    solo: "—",
+    studio: "✓",
+    enterprise: "✓",
+  },
+  {
+    feature: "Scheduled PDF exports",
+    solo: "—",
+    studio: "✓",
+    enterprise: "✓",
+  },
+
+  { group: "SECURITY & ADMIN" },
+  {
+    feature: "SOC 2 Type II · GDPR · CCPA",
+    solo: "✓",
+    studio: "✓",
+    enterprise: "✓",
+  },
+  {
+    feature: "SSO / SAML / SCIM",
+    solo: "—",
+    studio:
+      '<span class="text-[10.5px] font-mono px-1.5 py-0.5 rounded bg-aura/15 text-[#C4B5FD] border border-aura/25">ADDON</span>',
+    enterprise: "✓",
+  },
+  {
+    feature: "Audit logs",
+    solo: "—",
+    studio: "✓",
+    enterprise: "✓",
+  },
+  {
+    feature: "Self-hosted inference",
+    solo: "—",
+    studio: "—",
+    enterprise: "✓",
+  },
+  {
+    feature: "Dedicated CSM",
+    solo: "—",
+    studio: "—",
+    enterprise: "✓",
+  },
+
+  { group: "SUPPORT" },
+  {
+    feature: "Response time",
+    solo: "48h · email",
+    studio: "4h · priority",
+    enterprise: "1h · SLA",
+  },
+  {
+    feature: "Onboarding",
+    solo: "Self-serve",
+    studio: "Guided · 1 session",
+    enterprise: "White-glove",
+  },
+];
+
+function cellClass(val: string): string {
+  if (val === "✓") return "text-mint-2";
+  if (val === "—") return "text-slate-600";
+  return "";
+}
+---
+
+<section class="relative py-24 border-t border-white/5 mt-10">
+  <div class="mx-auto max-w-[1280px] px-6">
+    <SectionHeader
+      eyebrow="&#9670; COMPARE PLANS"
+      title="Every feature,"
+      subtitle="line by line."
+      headingClass="text-[40px] md:text-[56px] leading-[0.95] tracking-[-0.035em]"
+      marginBottom="mb-12"
+    />
+
+    <div class="reveal glass rounded-2xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="compare w-full text-[13.5px]">
+          <thead>
+            <tr>
+              <th class="text-left font-medium text-slate-400" style="width:40%"
+                >Feature</th
+              >
+              <th class="text-center font-medium">Solo</th>
+              <th class="text-center font-medium col-featured">
+                <span class="inline-flex items-center gap-1.5">
+                  Studio
+                  <span
+                    class="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-aura/20 text-[#C4B5FD] border border-aura/30"
+                  >
+                    POPULAR
+                  </span>
+                </span>
+              </th>
+              <th class="text-center font-medium">Enterprise</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((row) => {
+                if ("group" in row) {
+                  return (
+                    <tr>
+                      <td
+                        colspan="4"
+                        class="eyebrow bg-white/[0.015]"
+                        style="padding:10px 18px;"
+                      >
+                        {row.group}
+                      </td>
+                    </tr>
+                  );
+                }
+                return (
+                  <tr>
+                    <td class="text-slate-300" set:html={row.feature} />
+                    <td
+                      class={`text-center ${cellClass(row.solo)}`}
+                      set:html={row.solo}
+                    />
+                    <td
+                      class={`text-center col-featured ${row.studio === "✓" || row.studio === "—" ? "" : ""} ${cellClass(row.studio)} font-medium`}
+                      set:html={row.studio}
+                    />
+                    <td
+                      class={`text-center ${cellClass(row.enterprise)}`}
+                      set:html={row.enterprise}
+                    />
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

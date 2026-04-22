@@ -1,0 +1,28 @@
+---
+import SlackCard from "./slack-card.astro";
+import ChurnCard from "./churn-card.astro";
+import SummariesCard from "./summaries-card.astro";
+import IntegrationsCard from "./integrations-card.astro";
+import F1ScoreCard from "./f1-score-card.astro";
+import SectionHeader from "../../shared/ui/section-header.astro";
+---
+
+<section id="features" class="relative py-28">
+  <div class="mx-auto max-w-[1280px] px-6">
+    <SectionHeader
+      eyebrow="&#9670; FEATURES"
+      title="Every client signal."
+      subtitle="One source of truth."
+      description="AuraSync listens across the tools your agency already lives in, scores every interaction, and surfaces what matters before it becomes a fire drill."
+    />
+
+    <!-- Bento grid -->
+    <div class="grid grid-cols-12 gap-4 auto-rows-[minmax(180px,auto)]">
+      <SlackCard />
+      <ChurnCard />
+      <SummariesCard />
+      <IntegrationsCard />
+      <F1ScoreCard />
+    </div>
+  </div>
+</section>

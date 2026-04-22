@@ -1,0 +1,66 @@
+---
+import AuraLogo from "../../shared/ui/aura-logo.astro";
+
+const columns = [
+  {
+    title: "PRODUCT",
+    links: ["Features", "Integrations", "Security", "Changelog", "Pricing"],
+  },
+  {
+    title: "COMPANY",
+    links: ["About", "Customers", "Careers", "Press"],
+  },
+  {
+    title: "RESOURCES",
+    links: ["Docs", "API", "Guides", "Retention playbook"],
+  },
+  {
+    title: "LEGAL",
+    links: ["Privacy", "Terms", "SOC 2", "DPA"],
+  },
+];
+---
+
+<footer class="relative border-t border-white/5 py-16">
+  <div class="mx-auto max-w-[1280px] px-6">
+    <div class="grid grid-cols-2 md:grid-cols-6 gap-8">
+      <!-- Brand -->
+      <div class="col-span-2 md:col-span-2">
+        <AuraLogo class="mb-5" />
+        <p class="text-[13.5px] text-slate-400 max-w-xs leading-relaxed">
+          Sentiment infrastructure for agencies that refuse to lose clients to
+          silence.
+        </p>
+      </div>
+
+      <!-- Link columns -->
+      {
+        columns.map((col) => (
+          <div>
+            <div class="eyebrow mb-4">{col.title}</div>
+            <ul class="space-y-2 text-[13.5px] text-slate-400">
+              {col.links.map((link) => (
+                <li>
+                  <a href={link.toLowerCase().replace(" ", "-")} class="hover:text-white transition">
+                    {link}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Bottom bar -->
+    <div
+      class="mt-14 pt-8 border-t border-white/5 flex flex-wrap items-center justify-between gap-4 text-[12px] font-mono text-slate-400"
+    >
+      <div>&copy; {new Date().getFullYear()} AuraSync, Inc. &mdash; All rights reserved.</div>
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-mint pulse-dot"></span>
+        All systems operational &middot; LCP 0.94s
+      </div>
+    </div>
+  </div>
+</footer>

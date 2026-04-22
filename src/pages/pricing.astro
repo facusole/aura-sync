@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/base-layout.astro";
+import Nav from "../features/navigation/nav.astro";
+import PricingHero from "../features/pricing/pricing-hero.astro";
+import PlanCards from "../features/pricing/plan-cards.astro";
+import AddOnsStrip from "../features/pricing/add-ons-strip.astro";
+import CompareTable from "../features/pricing/compare-table.astro";
+import PricingFaq from "../features/pricing/pricing-faq.astro";
+import PricingCta from "../features/pricing/pricing-cta.astro";
+import FooterSection from "../features/footer/footer-section.astro";
+---
+
+<BaseLayout
+  title="Pricing — AuraSync"
+  description="Pricing that scales with your agency. Solo, Studio, and Enterprise plans for client sentiment automation."
+>
+  <Nav currentPath="/pricing" />
+  <PricingHero />
+  <PlanCards />
+  <AddOnsStrip />
+  <CompareTable />
+  <PricingFaq />
+  <PricingCta />
+  <FooterSection />
+</BaseLayout>

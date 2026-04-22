@@ -1,0 +1,49 @@
+---
+import AuraLogo from "../../shared/ui/aura-logo.astro";
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = "/" } = Astro.props;
+
+const links = [
+  { label: "Product", href: "/#features" },
+  { label: "Sandbox", href: "/#sandbox" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "FAQ", href: "/#faq" },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50">
+  <div class="mx-auto max-w-[1280px] px-6 pt-5">
+    <nav class="glass rounded-2xl flex items-center justify-between px-5 py-3">
+      <AuraLogo />
+
+      <div class="hidden md:flex items-center gap-7 text-[14px] text-slate-300">
+        {
+          links.map((link) => (
+            <a
+              href={link.href}
+              class:list={[
+                "hover:text-white transition",
+                link.href === currentPath && "text-white",
+              ]}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="flex">
+        <a
+          href="/pricing"
+          class="btn-primary rounded-lg px-3.5 py-2 text-[13.5px] font-medium whitespace-nowrap"
+        >
+          Start free trial &rarr;
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
